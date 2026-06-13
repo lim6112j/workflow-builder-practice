@@ -3,6 +3,8 @@ export const defaultPropertiesData = {
   description: '',
   url: '',
   method: 'POST',
+  headers: '',
+  body: '',
   accentColor: '#3366ff',
   retryOnFailure: true,
 };

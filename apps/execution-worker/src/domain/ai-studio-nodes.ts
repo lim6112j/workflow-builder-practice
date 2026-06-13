@@ -45,4 +45,18 @@ export type DecisionNode = {
   config: DecisionNodeConfig;
 };
 
-export type AiStudioNode = TriggerNode | AiAgentNode | DecisionNode;
+type WebhookNodeConfig = {
+  url: string;
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+  headers?: string;
+  body?: string;
+  retryOnFailure?: boolean;
+};
+
+export type WebhookNode = {
+  id: string;
+  type: 'ai-studio/webhook';
+  config: WebhookNodeConfig;
+};
+
+export type AiStudioNode = TriggerNode | AiAgentNode | DecisionNode | WebhookNode;
